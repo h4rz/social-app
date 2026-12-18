@@ -120,7 +120,12 @@ const ImageAltTextInner = ({
                   setAltText(text)
                   onChangeText(text)
                 }}
-                value={altText}
+                /*
+                 * Keep this uncontrolled. The sheet's portal forwards children
+                 * from an effect, so a controlled value can arrive a commit late,
+                 * overwrite the native text, and move the caret.
+                 */
+                defaultValue={image.alt}
                 multiline
                 autoFocus
                 scrollEnabled={false}

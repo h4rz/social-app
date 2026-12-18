@@ -182,7 +182,12 @@ function AltTextInner({
                     setAltText(text)
                     onChange(text)
                   }}
-                  value={altText}
+                  /*
+                   * Keep this uncontrolled. The sheet's portal forwards children
+                   * from an effect, so a controlled value can arrive a commit
+                   * late, overwrite the native text, and move the caret.
+                   */
+                  defaultValue={initialAltText}
                   multiline
                   autoFocus
                   scrollEnabled={false}

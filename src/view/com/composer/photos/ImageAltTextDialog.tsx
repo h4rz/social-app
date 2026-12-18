@@ -17,7 +17,7 @@ import {type DialogControlProps} from '#/components/Dialog'
 import * as TextField from '#/components/forms/TextField'
 import {CircleInfo_Stroke2_Corner0_Rounded as CircleInfo} from '#/components/icons/CircleInfo'
 import {Text} from '#/components/Typography'
-import {IS_WEB} from '#/env'
+import {IS_ANDROID, IS_WEB} from '#/env'
 
 type Props = {
   control: Dialog.DialogOuterProps['control']
@@ -99,6 +99,7 @@ const ImageAltTextInner = ({
             style={imageStyle}
             source={{uri: (image.transformed ?? image.source).path}}
             contentFit="contain"
+            allowDownscaling={!IS_ANDROID}
             accessible={true}
             accessibilityIgnoresInvertColors
             enableLiveTextInteraction

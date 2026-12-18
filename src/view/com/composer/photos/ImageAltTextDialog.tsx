@@ -120,7 +120,13 @@ const ImageAltTextInner = ({
                   setAltText(text)
                   onChangeText(text)
                 }}
-                value={altText}
+                /*
+                 * Uncontrolled on purpose: a controlled value makes JS write
+                 * the text back into the native input, which moves the caret
+                 * to the end on web and reverses typing on Android when the
+                 * write lands late. altText state only drives the UI around it.
+                 */
+                defaultValue={image.alt}
                 multiline
                 autoFocus
                 scrollEnabled={false}

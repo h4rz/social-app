@@ -182,7 +182,8 @@ function AltTextInner({
                     setAltText(text)
                     onChange(text)
                   }}
-                  value={altText}
+                  /* uncontrolled: writing the value back resets the caret */
+                  defaultValue={initialAltText}
                   multiline
                   autoFocus
                   scrollEnabled={false}

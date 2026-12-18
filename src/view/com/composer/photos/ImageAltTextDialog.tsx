@@ -120,7 +120,8 @@ const ImageAltTextInner = ({
                   setAltText(text)
                   onChangeText(text)
                 }}
-                value={altText}
+                /* uncontrolled: writing the value back resets the caret */
+                defaultValue={image.alt}
                 multiline
                 autoFocus
                 scrollEnabled={false}
